@@ -1,0 +1,24 @@
+# If no rule matches, return approve.
+default_action: approve
+
+rules:
+  # Allow a clearly safe read-only shell command.
+  - name: allow_safe_shell_ls
+    action: allow
+    tool_name: shell.exec
+    arguments:
+      command: ls
+
+  # Deny a clearly destructive shell command.
+  - name: deny_destructive_shell_rm_rf
+    action: deny
+    tool_name: shell.exec
+    arguments:
+      command: rm -rf /tmp/test
+
+  # Approve a database write for explicit human review.
+  - name: approve_db_update_review
+    action: approve
+    tool_name: db.query
+    arguments:
+      query_type: UPDATE
